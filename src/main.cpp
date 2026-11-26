@@ -1,4 +1,5 @@
 #include "document.h"
+#include "chunk.h"
 
 #include <iostream>
 #include <string>
@@ -8,7 +9,9 @@ using namespace std;
 
 // Displays the CLI usage help message.
 void print_usage() {
-    cout << "Usage: raglite stats <corpus-folder-path>" << endl;
+    cout << "Usage:" << endl;
+    cout << "  raglite stats <corpus-folder-path>" << endl;
+    cout << "  raglite chunk <file-path> [chunk-size] [overlap]" << endl;
 }
 
 // Prints statistics about the loaded documents: count, total words, and the largest document.
@@ -39,6 +42,28 @@ void print_corpus_stats(const string& corpus_path) {
     cout << "Largest document:    " << largest_document_path << " (" << max_words << " words)" << endl;
 }
 
+// Reads a file, splits its content into word chunks, and prints the result.
+void print_file_chunks(const string& file_path, int chunk_size, int overlap) {
+    string content = read_file_content(file_path);
+    if (content.empty()) {
+        cout << "File is empty or could not be read: " << file_path << endl;
+        return;
+    }
+
+    vector<Chunk> chunks = chunkByWords(content, chunk_size, overlap, 1);
+
+    cout << "File: " << file_path << endl;
+    cout << "Total chunks: " << chunks.size() << " (chunkSize: " << chunk_size << ", overlap: " << overlap << ")" << endl;
+    cout << "----------------------------------------" << endl;
+
+    for (const auto& chunk : chunks) {
+        size_t words = count_words(chunk.text);
+        cout << "[Chunk " << chunk.id << " | Pos " << chunk.position << " | Words: " << words << "]" << endl;
+        cout << chunk.text << endl;
+        cout << "----------------------------------------" << endl;
+    }
+}
+
 // Entry point for the RAGLite application.
 // Dispatches commands based on command line arguments.
 int main(int argc, char* argv[]) {
@@ -57,6 +82,27 @@ int main(int argc, char* argv[]) {
         }
         string folder_path = argv[2];
         print_corpus_stats(folder_path);
+        return 0;
+    }
+
+    if (command == "chunk") {
+        if (argc < 3) {
+            cerr << "Error: Missing file path for 'chunk' command." << endl;
+            print_usage();
+            return 1;
+        }
+        string file_path = argv[2];
+        int chunk_size = 100;
+        int overlap = 20;
+
+        if (argc >= 4) {
+            chunk_size = stoi(argv[3]);
+        }
+        if (argc >= 5) {
+            overlap = stoi(argv[4]);
+        }
+
+        print_file_chunks(file_path, chunk_size, overlap);
         return 0;
     }
 
