@@ -1,0 +1,17 @@
+# Build artifacts
+build/
+
+# Data corpus
+data/corpus/
+
+# Environment files
+.env
+
+# OS metadata
+.DS_Store
+
+# IDE and editors
+.vscode/
+.idea/
+*.swp
+*.swo

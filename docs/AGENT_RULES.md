@@ -5,6 +5,7 @@ ME: Absolute beginner in C++ and Git. Goal is to LEARN while you code.
 
 CODING STYLE (strict):
 - C++17. Keep code readable. Lambdas, auto, and smart pointers are allowed
+- Do not use std:: everytime, instead use namespace std at the top of the file.
 - Descriptive variable names. A comment above every function saying what it does. Small functions.
 - Only C++, CMake, SQL, shell, HTML/JS. Never Python.
 
