@@ -15,13 +15,3 @@ data/corpus/
 .idea/
 *.swp
 *.swo
-
-
-docs
-
-# IDE / clangd / build artifacts
-.cache/
-.clangd
-compile_commands.json
-*.o
-*.o.tmp
